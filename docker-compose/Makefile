@@ -33,8 +33,9 @@ load-dags:
 # Copia los notebooks originales de ../notebooks a notebooks/, que Jupyter monta como work/.
 # Sobrescribe las copias que ya existan, así que los cambios definitivos se hacen en ../notebooks.
 load-notebooks:
-	mkdir -p notebooks
+	mkdir -p notebooks/pipeline_estructurado
 	cp ../notebooks/*.ipynb notebooks/
+	cp ../notebooks/pipeline_estructurado/*.ipynb notebooks/pipeline_estructurado/
 
 # Para el entorno y borra todo lo que se genera al arrancar: tablas y CSV de MinIO, logs,
 # estado de las tareas, airflow.cfg, cachés y las copias de make load-dags. config/ y

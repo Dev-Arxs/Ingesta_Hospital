@@ -56,10 +56,12 @@ until sqlcmd -Q 'SELECT 1' >/dev/null 2>&1; do
     fi
     sleep 5
 done
-if sqlcmd < scripts/init_sqlserver.sql >/dev/null; then
-    echo "Aplicado scripts/init_sqlserver.sql"
+if sqlcmd < scripts/init_sqlserver.sql >/dev/null &&
+   sqlcmd < scripts/init_sensor_readings.sql >/dev/null; then
+
+    echo "Aplicados scripts/init_sqlserver.sql y scripts/init_sensor_readings.sql"
 else
-    aviso "No se pudo aplicar scripts/init_sqlserver.sql"
+    aviso "No se pudieron aplicar todos los scripts SQL de inicialización"
 fi
 
 # Sin esto, los DAGs recién copiados por make load-dags tardan en aparecer hasta que el
